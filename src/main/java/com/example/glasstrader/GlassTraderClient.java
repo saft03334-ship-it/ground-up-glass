@@ -199,7 +199,7 @@ public class GlassTraderClient implements ClientModInitializer {
         double best = Double.MAX_VALUE;
         for (int i = 0; i < cfg.stops.size(); i++) {
             Config.Stop s = cfg.stops.get(i);
-            double d = p.getPos().squaredDistanceTo(s.x, s.y, s.z);
+            double d = p.getEntityPos().squaredDistanceTo(s.x, s.y, s.z);
             if (d < best) { best = d; si = i; }
         }
         clicks.clear();
@@ -342,7 +342,7 @@ public class GlassTraderClient implements ClientModInitializer {
                 go(Phase.WAIT_CHEST);
             }
             case WAIT_CHEST -> {
-                if (p.currentScreenHandler instanceof GenericContainerScreenHandler h && h != p.playerScreenHandler) {
+                if (p.currentScreenHandler instanceof GenericContainerScreenHandler h) {
                     fails = 0;
                     if (stop.type.equals("input")) queueTakeEmeralds(mc, p, h);
                     else queueDeposit(mc, p, h);
@@ -370,7 +370,7 @@ public class GlassTraderClient implements ClientModInitializer {
                     vIdx++;
                     return;
                 }
-                if (!aim(p, v.getPos().add(0, v.getHeight() * 0.6, 0))) return;
+                if (!aim(p, v.getEntityPos().add(0, v.getHeight() * 0.6, 0))) return;
                 vIdx++;
                 visited.add(v.getId());
                 mc.interactionManager.interactEntity(p, v, Hand.MAIN_HAND);
@@ -445,11 +445,11 @@ public class GlassTraderClient implements ClientModInitializer {
         // stuck detection: must make at least 0.3 blocks of progress every 2 seconds
         moveTicks++;
         if (moveTicks % 40 == 0) {
-            if (lastPos != null && lastPos.distanceTo(p.getPos()) < 0.3) {
+            if (lastPos != null && lastPos.distanceTo(p.getEntityPos()) < 0.3) {
                 stop(p, "stuck on the way to stop " + (si + 1) + " - add a walk stop to steer around the obstacle");
                 return;
             }
-            lastPos = p.getPos();
+            lastPos = p.getEntityPos();
         }
     }
 
